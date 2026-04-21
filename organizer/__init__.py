@@ -1,0 +1,2 @@
+"""Smart folder organizer package."""
+
