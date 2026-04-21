@@ -8,6 +8,7 @@ from organizer.history import load_last_run, save_last_run
 from organizer.mover import execute_actions
 from organizer.rules import DEFAULT_CATEGORIES, categorize_file, derive_related_key, infer_related_clusters, plan_actions
 from organizer.scanner import scan_directory
+from organizer.updater import github_archive_urls, github_raw_main_url, normalize_repo_url
 from organizer.utils import CompletedAction
 
 
@@ -47,6 +48,27 @@ class OrganizerTests(unittest.TestCase):
     def test_derive_related_key_uses_filename_and_preview(self) -> None:
         key = derive_related_key(Path("Project Phoenix Notes.txt"), "Sprint summary")
         self.assertEqual(key, "project-phoenix")
+
+    def test_updater_normalizes_github_repo_urls(self) -> None:
+        self.assertEqual(
+            normalize_repo_url("iced007/Smart-Folder-Organiser"),
+            "https://github.com/iced007/Smart-Folder-Organiser",
+        )
+        self.assertEqual(
+            normalize_repo_url("https://github.com/iced007/Smart-Folder-Organiser"),
+            "https://github.com/iced007/Smart-Folder-Organiser",
+        )
+
+    def test_updater_builds_github_urls(self) -> None:
+        archive_urls = github_archive_urls("iced007/Smart-Folder-Organiser", preferred_branch="main")
+        self.assertEqual(
+            archive_urls[0],
+            ("main", "https://github.com/iced007/Smart-Folder-Organiser/archive/refs/heads/main.tar.gz"),
+        )
+        self.assertEqual(
+            github_raw_main_url("iced007/Smart-Folder-Organiser", "main"),
+            "https://raw.githubusercontent.com/iced007/Smart-Folder-Organiser/main/main.py",
+        )
 
     def test_plan_actions_renames_untitled_files_from_content(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

@@ -25,9 +25,20 @@ The project is designed for everyday folders such as downloads, client asset fol
 
 ## Install
 
-From the project folder:
+You can install the app in two normal ways.
+
+From a cloned copy of the repository:
 
 ```bash
+bash install.sh
+```
+
+Or by downloading only `install.sh` and running it. The installer can bootstrap the rest of the app from GitHub on its own.
+
+Example:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/iced007/Smart-Folder-Organiser/main/install.sh -o install.sh
 bash install.sh
 ```
 
@@ -37,7 +48,7 @@ After installation, run the app from any folder with:
 smart-organize
 ```
 
-To refresh the installed app from its tracked source:
+To refresh the installed app from GitHub from anywhere:
 
 ```bash
 smart-organize --update
@@ -75,7 +86,7 @@ smart-organize --ignore node_modules --ignore "*.zip"
 - `--duplicate-mode ask|keep|group`: decide how exact duplicates are handled.
 - `--ignore pattern`: skip matching files or folders. Can be passed multiple times.
 - `--undo`: reverse the last organize run for the selected folder.
-- `--update`: update the installed app from the tracked source.
+- `--update`: update the installed app from the tracked GitHub source.
 - `--yes`: auto-confirm prompts.
 
 ## How Sorting Works

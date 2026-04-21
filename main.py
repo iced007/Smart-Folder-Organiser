@@ -10,7 +10,7 @@ from organizer.history import clear_last_run, load_last_run, save_last_run
 from organizer.mover import execute_actions, format_duplicate_report, format_plan, format_summary
 from organizer.rules import plan_actions
 from organizer.scanner import scan_directory
-from organizer.updater import runtime_root, source_update_available, sync_app_from_source
+from organizer.updater import runtime_root, source_update_available, sync_installed_app
 from organizer.utils import SummaryReport, safe_move
 
 
@@ -108,7 +108,8 @@ def maybe_update_app(auto_yes: bool, force_check: bool = False) -> bool:
     if not should_update:
         return False
 
-    sync_app_from_source(source_root, current_root)
+    if not sync_installed_app(current_root):
+        return False
     print("smart-organize was updated from the latest available source.")
     return True
 
